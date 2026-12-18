@@ -26,34 +26,32 @@ def is_valid_hash(password, hashed):
 def add_user(conn, user_name, password):
     curr = conn.cursor()
     curr.execute(
-        
-        (user_name, generate_hash(password)) # "INSERT INTO users (username, password_hash) VALUES (?, ?)
+        "INSERT INTO users (username, password_hash) VALUES (?, ?)",
+        (user_name, generate_hash(password))
     )
     conn.commit()
 
 
-# Add a new user. Returns True or False, a message.
 def register_user(conn, username, password):
     username = username.strip()
 
     if username == "" or "," in username:
-        return False, # Username cannot be empty or contain a comma.
+        return False, "Username cannot be empty or contain a comma."
 
     if len(password) < 8:
-        return False, #Password must be at least 8 characters.
+        return False, "Password must be at least 8 characters."
 
     if get_user(conn, username):
-        return False, # Username already exists.
+        return False, "Username already exists."
 
     add_user(conn, username, password)
-
-    return True, # Registered. You can log in now.
+    return True, "Registered. You can log in now."
 
 
 def get_user(conn, username):
     cursor = conn.cursor()
     cursor.execute(
-        # SELECT * FROM users WHERE username = ?
+        "SELECT * FROM users WHERE username = ?",
         (username,)
     )
     return cursor.fetchone()
