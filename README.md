@@ -126,17 +126,27 @@ CST1510_CW2/
 
 ## Testing
 
-The application should be tested to check that its main features work correctly.
+The project includes 12 automated tests using pytest.
 
-Suggested manual checks:
+The tests cover:
+- User registration
+- Duplicate usernames
+- Invalid usernames
+- Password validation
+- Successful and unsuccessful login
+- Adding records
+- Updating records
+- Deleting records
+- Searching records
 
-- Register a new account and log in.
-- Check that incorrect login details are rejected.
-- Search and sort COVID-19 records.
-- Check the dashboard filters and charts.
-- Add, edit and delete a test record.
-- Ask the AI assistant questions about the dataset.
-- Check that logged-out users cannot access protected pages.
+To run the tests, use:
+
+```bash
+python -m pytest tests -v
+```
+
+All 12 tests passed successfully.
+
 
 
 ## Security
@@ -147,12 +157,19 @@ Suggested manual checks:
 - The real secrets file and database files are excluded through `.gitignore`.
 - Protected pages use session checks to restrict access to logged-in users.
 
+
+
+
 ## Author
 
 **Muhammad Hamid Khan**  
 Student ID: M01111051
 
 Built for **CST1510_CW2 **.
+
+
+
+
 
 ## Acknowledgements
 
